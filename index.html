@@ -182,9 +182,9 @@ button {
 </ul>
   </div>
 <script>
-// 小数第2位以下を切り捨て
-function floor2(num) {
-  return Math.floor(num * 100) / 100;
+// 小数第4位以下を切り捨て
+function floor3(num) {
+  return Math.floor(num * 1000) / 1000;
 }
 
 // 保存データ復元
@@ -224,11 +224,11 @@ function calc() {
   const realLen1 = (type1 === "double") ? len1 * 2 : len1;
   const realLen2 = (type2 === "double") ? len2 * 2 : len2;
 
-  const total1 = floor2(roll1 * realLen1);
-  const total2 = floor2(roll2 * realLen2);
+  const total1 = floor3(roll1 * realLen1);
+  const total2 = floor3(roll2 * realLen2);
 
-  const perYen1 = floor2(total1 / price1);
-  const perYen2 = floor2(total2 / price2);
+  const perYen1 = floor3(total1 / price1);
+  const perYen2 = floor3(total2 / price2);
 
   let better = "";
   if (perYen1 > perYen2) better = "製品①の方がコスパが良いです。";
@@ -242,7 +242,7 @@ function calc() {
     1円あたり②: ${perYen2} m/円<br>
     ${better}<br><br>
     <span style="font-size:0.85em;color:#444;">
-      ※すべて小数点第2位以下を切り捨てています。
+      ※小数点第4位以下を切り捨てています。
     </span>
 `;
 
