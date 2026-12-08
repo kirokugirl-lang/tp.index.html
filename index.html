@@ -236,10 +236,10 @@ function calc() {
   else better = "どちらも同じコスパです。";
 
   const html = `
-    総長さ①: ${total1} m<br>
-    総長さ②: ${total2} m<br>
-    1円あたり①: ${perYen1} m/円<br>
-    1円あたり②: ${perYen2} m/円<br>
+    総長さ①: ${total1.toFixed(3)} m<br>
+    総長さ②: ${total2.toFixed(3)} m<br>
+    1円あたり①: ${perYen1.toFixed(3)} m/<br>
+    1円あたり②: ${perYen2.toFixed(3)} m/<br>
     ${better}<br><br>
     <span style="font-size:0.85em;color:#444;">
       ※小数点第4位以下を切り捨てています。
